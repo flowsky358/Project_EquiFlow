@@ -1,0 +1,240 @@
+/* =====================================================
+   PROJECT EQUIFLOW — TEAL PASTEL THEME
+   All sections in teal shades with photo backgrounds
+   ===================================================== */
+
+:root {
+  --teal-light: #DFF0E9;
+  --teal:       #C8E6DC;
+  --teal-mid:   #B2D8CB;
+  --teal-deep:  #9ECEC0;
+}
+
+/* BASE */
+body {
+  background: #F47B5A !important;
+  color: #fff !important;
+}
+
+/* NAV SCROLLED */
+.nav.scrolled,
+#site-header.scrolled,
+header.scrolled {
+  background: rgba(223,240,233,0.97) !important;
+  box-shadow: 0 1px 0 rgba(63,33,30,0.08) !important;
+}
+.nav.scrolled .nav-links a,
+.nav.scrolled .nav-links li a,
+#site-header.scrolled .nav-links a,
+#site-header.scrolled .nav-links li a {
+  color: #3F211E !important;
+}
+.nav.scrolled .nav-links a:hover,
+#site-header.scrolled .nav-links a:hover { color: #9A325E !important; }
+.nav.scrolled .nav-logo-name { color: #3F211E !important; }
+.nav.scrolled .nav-links .nav-support {
+  border-color: #9A325E !important;
+  color: #9A325E !important;
+  background: transparent !important;
+}
+.nav-logo-name { color: #fff !important; }
+
+/* SECTION BACKGROUNDS — ALTERNATING CORAL / TEAL / GOLD */
+.section-yellow,
+.gi-intro,
+.prog-intro,
+.why-intro { background: #FFCA2E !important; color: #3F211E !important; }
+
+.section-cream,
+.wk-section,
+.why-chart-section { background: #3DB8A0 !important; }
+
+.section-pink,
+.gi-cta,
+.prog-cta,
+.why-cta,
+.cta-banner,
+.chap-cta-banner { background: #F47B5A !important; }
+
+.gi-split.s1,
+.gi-split.s3,
+.prog-split.p1,
+.prog-split.p3 { background: #F47B5A !important; }
+
+.gi-split.s2,
+.gi-split.flip,
+.prog-split.p2,
+.prog-split.flip { background: #3DB8A0 !important; }
+
+.three-routes,
+.prog-reach,
+.why-split { background: #FFCA2E !important; color: #3F211E !important; }
+
+.what-section,
+.resources-section { background: #3DB8A0 !important; }
+
+.launch-section,
+.tiers-section { background: #F47B5A !important; }
+
+.benefits-section,
+.why-section { background: #FFCA2E !important; color: #3F211E !important; }
+
+.why-accordion-section { background: #3DB8A0 !important; }
+.why-quote-section { background: #F47B5A !important; }
+
+/* HIDE OLD LIGHT DIVIDERS */
+.divider-bottom,
+.bottom-divider { display: none !important; }
+
+/* WAVY SECTION TRANSITIONS */
+section { position: relative; overflow: visible !important; }
+
+/* teal → teal-light wave */
+.section-yellow::after,
+.gi-intro::after,
+.prog-intro::after,
+.gi-split.s1::after,
+.gi-split.s3::after,
+.prog-split.p1::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0; height: 70px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,35 C240,70 480,0 720,35 C960,70 1200,0 1440,35 L1440,70 L0,70 Z' fill='%23DFF0E9'/%3E%3C/svg%3E");
+  background-size: cover; background-repeat: no-repeat;
+  pointer-events: none; z-index: 2;
+}
+
+/* teal-light → teal-mid wave */
+.section-cream::after,
+.wk-section::after,
+.what-section::after,
+.why-chart-section::after,
+.gi-split.s2::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0; height: 70px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,35 C240,0 480,70 720,35 C960,0 1200,70 1440,35 L1440,70 L0,70 Z' fill='%23B2D8CB'/%3E%3C/svg%3E");
+  background-size: cover; background-repeat: no-repeat;
+  pointer-events: none; z-index: 2;
+}
+
+/* teal-mid → teal wave */
+.three-routes::after,
+.prog-reach::after,
+.why-split::after,
+.benefits-section::after,
+.why-section::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0; height: 70px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,35 C240,70 480,0 720,35 C960,70 1200,0 1440,35 L1440,70 L0,70 Z' fill='%23C8E6DC'/%3E%3C/svg%3E");
+  background-size: cover; background-repeat: no-repeat;
+  pointer-events: none; z-index: 2;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 { color: #fff !important; }
+h2 em, h1 em { color: #FFE165 !important; font-style: italic; }
+.hero-title .word-script,
+.hero-h1 .word-script { color: #FFE165 !important; }
+.hero-title .word-bold,
+.hero-h1 .word-bold { color: #fff !important; }
+.section-script { color: #FFE165 !important; }
+
+/* On gold sections, headings go dark */
+.section-yellow h1, .section-yellow h2, .section-yellow h3,
+.three-routes h1, .three-routes h2, .three-routes h3,
+.benefits-section h1, .benefits-section h2, .benefits-section h3,
+.why-section h1, .why-section h2, .why-section h3 { color: #3F211E !important; }
+.section-yellow .section-script, .three-routes .section-script,
+.benefits-section .section-script, .why-section .section-script { color: #3F211E !important; }
+
+/* BODY TEXT */
+p, li, td, th { color: rgba(255,255,255,0.88) !important; }
+.about-p, .lead, .hero-sub, .prog-p,
+.gi-callout, .why-p, .chap-p { color: rgba(255,255,255,0.88) !important; }
+
+/* EYEBROWS */
+.about-eyebrow, .section-eyebrow, .gi-eyebrow,
+.section-tag, .partners-label, .prog-eyebrow,
+.hero-eyebrow, .eyebrow-cta { color: rgba(255,255,255,0.65) !important; }
+
+/* HERO */
+.hero-overlay { background: rgba(63,33,30,0.45) !important; }
+
+/* CARDS */
+.value-card, .route-card, .prog-card,
+.tier-card, .benefit-card, .what-card,
+.launch-step, .resource-card, .faq-item,
+.accordion-item, .why-card {
+  background: rgba(255,255,255,0.72) !important;
+  border-color: rgba(63,33,30,0.1) !important;
+  color: #3F211E !important;
+  box-shadow: 0 4px 20px rgba(63,33,30,0.08) !important;
+}
+.value-title, .route-title, .tier-title,
+.benefit-title { color: #3F211E !important; }
+.value-p, .route-p, .tier-desc,
+.benefit-p { color: #6A3A35 !important; }
+
+/* VOLUNTEER PAGE BUTTONS */
+.gi-action-btn {
+  background: rgba(255,255,255,0.75) !important;
+  color: #3F211E !important;
+  border-color: rgba(63,33,30,0.2) !important;
+  box-shadow: 0 2px 8px rgba(63,33,30,0.1) !important;
+}
+.gi-action-btn:hover, .gi-action-btn:focus {
+  background: #9ECEC0 !important;
+  border-color: #9ECEC0 !important;
+  color: #3F211E !important;
+}
+
+/* CTA SECTIONS */
+.gi-cta h2, .prog-cta h2, .why-cta h2,
+.cta-banner h2 { color: #3F211E !important; }
+
+/* CTA BUTTONS */
+.cta-btn-white {
+  background: #9A325E !important;
+  color: #fff !important;
+  border-color: #9A325E !important;
+}
+.cta-btn-white:hover { background: #3F211E !important; }
+.cta-btn-outline {
+  border-color: rgba(63,33,30,0.4) !important;
+  color: #3F211E !important;
+}
+.cta-btn-outline:hover { background: rgba(63,33,30,0.08) !important; }
+
+/* PARTNER CARDS */
+.tier-badge { background: rgba(158,206,192,0.4) !important; color: #2E5C4E !important; }
+.tier-card .tier-cta { background: #9ECEC0 !important; color: #3F211E !important; }
+.tier-card .tier-cta:hover { background: #9A325E !important; color: #fff !important; }
+.check-item { color: #5C3630 !important; }
+
+/* ACCORDION */
+.accordion-q { color: #3F211E !important; }
+.accordion-a { color: #6A3A35 !important; }
+.wk-stat-num { color: #9A325E !important; }
+.wk-stat-label { color: #5C3630 !important; }
+.why-quote blockquote { color: #3F211E !important; }
+
+/* FOOTER — coral */
+.footer {
+  background: #F47B5A !important;
+  border-top: none !important;
+}
+.footer-quote, .footer-tagline { color: rgba(255,255,255,0.9) !important; }
+.footer-quote-attr, .footer-copy,
+.footer-bottom { color: rgba(255,255,255,0.6) !important; }
+.footer-col h4 { color: rgba(255,255,255,0.9) !important; }
+.footer-col a, .footer-col li a { color: rgba(255,255,255,0.7) !important; }
+.footer-col a:hover { color: #FFE165 !important; }
+.footer-social a { color: rgba(255,255,255,0.7) !important; }
+.footer-social a:hover { color: #FFE165 !important; }
+.footer-contact-block p,
+.footer-contact-block a { color: rgba(255,255,255,0.7) !important; }
+.footer-contact-block a:hover { color: #FFE165 !important; }
+footer .footer-bottom { border-top-color: rgba(255,255,255,0.15) !important; }
+.footer-right { text-align: right; }

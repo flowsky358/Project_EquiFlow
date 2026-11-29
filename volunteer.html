@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get Involved | Project EquiFlow</title>
+    <title>Get Involved | Project Equiflow</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,8 @@
             --coral-dark: #F5A488;
             --coral-text: #F0906E;
             --teal-dark:  #4E9898;
-            --ink:        #2E4E4E;
-            --ink-mid:    #4A6464;
+            --ink:        #000000;
+            --ink-mid:    #000000;
             --border:     #E8E8E8;
             --ff-serif:   'Outfit', system-ui, sans-serif;
             --ff-sans:    'Inter', system-ui, sans-serif;
@@ -63,12 +63,13 @@
             border-bottom: 2px solid var(--coral-text);
         }
         .gi-h1 {
-            font-size: clamp(2.4rem, 5vw, 4rem);
-            font-weight: 700;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
             color: var(--ink);
             max-width: 800px;
             margin: 0 auto 28px;
-            line-height: 1.1;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
         }
         .gi-callout {
             font-family: var(--ff-serif);
@@ -219,29 +220,8 @@
             transition: background 0.15s;
         }
         .cta-btn-outline:hover { background: rgba(255,255,255,0.1); }
-
-        /* ── FOOTER ── */
-        .footer { background: var(--ink); padding: 72px 0 0; color: rgba(255,255,255,0.75); }
-        .footer-inner { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-        .footer-logo-img { height: 44px; width: auto; margin-bottom: 20px; display: block; }
-        .footer-tagline { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.65); margin-bottom: 20px; }
-        .footer-contact-block p { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
-        .footer-contact-block a { font-size: 0.9rem; color: rgba(255,255,255,0.8); transition: color 0.15s; }
-        .footer-contact-block a:hover { color: #fff; }
-        .footer-col h4 { font-family: var(--ff-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 20px; }
-        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-        .footer-col ul li a { font-size: 0.92rem; color: rgba(255,255,255,0.7); transition: color 0.15s; }
-        .footer-col ul li a:hover { color: #fff; }
-        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 0.8rem; color: rgba(255,255,255,0.4); }
-        .footer-ein { font-size: 0.78rem; color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.12); padding: 4px 12px; }
-
-        @media (max-width: 860px) {
-            .gi-hero { height: 340px; }
-            .gi-split-inner { grid-template-columns: 1fr; gap: 40px; }
-            .gi-split.flip .gi-photo { order: 0; }
-            .footer-inner { grid-template-columns: 1fr 1fr; }
-        }
     </style>
+  <link rel="stylesheet" href="dark.css">
 
     <link rel="stylesheet" href="shared.css">
     <link rel="icon" type="image/png" href="image/logo-clean.png">
@@ -272,41 +252,77 @@
 #dev-overlay h1 {
     font-family: "Anton", sans-serif;
     font-size: clamp(2rem, 6vw, 3.5rem);
-    color: #2E4E4E;
+    color: #000000;
     letter-spacing: 0.04em;
     margin: 0;
     text-align: center;
 }
 #dev-overlay p {
     font-size: 1.05rem;
-    color: #4A6464;
+    color: #000000;
     margin: 0;
     text-align: center;
     max-width: 360px;
     line-height: 1.6;
 }
 </style>
+  <link rel="stylesheet" href="dark.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+.pef-page-hero {
+    position: relative;
+    background: url('image/Project (1).png') center center / cover no-repeat;
+    padding: 120px 24px 80px;
+    text-align: center;
+    overflow: hidden;
+}
+.pef-page-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(220, 80, 30, 0.35);
+}
+.pef-page-hero-inner { position: relative; z-index: 1; }
+.pef-page-script {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: #FFE165; display: block; line-height: 1.2; margin-bottom: 4px;
+}
+.pef-page-org {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(5rem, 11vw, 10rem);
+    font-weight: 900; color: #fff; line-height: 0.88;
+    letter-spacing: -0.04em;
+    display: block;
+}
+.pef-page-name { display: none; }
+</style>
+  <link rel="stylesheet" href="dark.css">
 </head>
 <body>
-<div id="dev-overlay">
-  <img src="image/logo-clean.png" alt="Project EquiFlow" style="height:80px;width:auto;margin-bottom:12px;" />
-  <h1>Currently Under Development</h1>
+<div class="pef-page-hero">
+  <div class="pef-page-hero-inner">
+    <span class="pef-page-script">Get</span>
+    <span class="pef-page-org">Involved</span>
   </div>
+</div>
+
 
 
     <!-- NAVIGATION -->
     <header class="site-header" id="site-header">
         <div class="container nav-inner">
             <a href="index.html" class="logo">
-                <img src="image/logo-clean.png" alt="Project EquiFlow" style="height:52px;width:auto;display:block;" />
+                <img src="image/download-2.jpg" alt="Project Equiflow" style="height:56px;width:auto;display:block;" />
             </a>
             <ul class="nav-links" id="nav-links">
-                <li><a href="index.html">About</a></li>
-                <li><a href="why-education.html">Why Education?</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mission.html">About</a></li>
                 <li><a href="program.html">Programs</a></li>
-                <li><a href="volunteer.html" class="active-page">Get Involved</a></li>
-                <li><a href="https://docs.google.com/forms/d/1ufZauH4xaZ37Nz5kRHjh_QIL51TuNn06vASEfGitVos/viewform" target="_blank" rel="noopener" class="btn-donate">Donate</a></li>
+          
+                <li><a href="chapter.html">Get Involved</a></li>
+                <li><a href="why-education.html">FAQs</a></li>
             </ul>
+            <div class="nav-cta"><a href="https://docs.google.com/forms/d/1ufZauH4xaZ37Nz5kRHjh_QIL51TuNn06vASEfGitVos/viewform" target="_blank" rel="noopener">Support Us</a></div>
             <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
                 <span></span><span></span><span></span>
             </button>
@@ -317,9 +333,8 @@
     <!-- INTRO -->
     <section class="gi-intro">
         <div class="container">
-            <span class="gi-eyebrow">Get Involved</span>
-            <h1 class="gi-h1">Three ways to change a girl's future.</h1>
-            <p class="gi-callout">Give, volunteer, or partner with us — every action you take keeps a girl in school and in leadership.</p>
+            <h1 class="gi-h1 reveal">Three ways to change a student's future.</h1>
+            <p class="gi-callout reveal d1">Give, volunteer, or partner with us   every action you take keeps a student in school and in leadership.</p>
         </div>
     </section>
 
@@ -327,18 +342,18 @@
     <section class="gi-split s2" id="volunteer">
         <div class="container">
             <div class="gi-split-inner">
-                <div class="gi-text">
+                <div class="gi-text reveal">
                     <span class="section-tag">Way One &nbsp;·&nbsp; Volunteer</span>
                     <h2>Join the team building this <em>movement.</em></h2>
-                    <p class="lead">We are students, advocates, and organizers who show up in person and online. Whether you want to join our core team, become an ambassador, or start a chapter at your school — there is a role for you.</p>
+                    <p class="lead">We are students, advocates, and organizers who show up in person and online. Whether you want to join our core team, become an ambassador, or start a chapter at your school   there is a role for you.</p>
                     <div class="gi-actions">
                         <a href="mailto:equiflow.connect@gmail.com?subject=Core Team Application" class="gi-action-btn">Join the Core Team <span>→</span></a>
                         <a href="mailto:equiflow.connect@gmail.com?subject=Ambassador Application" class="gi-action-btn">Become an Ambassador <span>→</span></a>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLScfsn3H9LZ4NnRd0ORk6OgTbW1NsHnHxJmTMsAm6yLCFaHRUA/viewform?usp=publish-editor" target="_blank" rel="noopener" class="gi-action-btn">Start a Chapter <span>→</span></a>
+                        <a href="https://docs.google.com/forms/d/1LtmzHmUXRMKCXy1t4lvVAWdVMShJ8s2aItXD7VcUgIo/viewform" target="_blank" rel="noopener" class="gi-action-btn">Start a Chapter <span>→</span></a>
                     </div>
                 </div>
-                <div class="gi-photo">
-                    <img src="image/PHOTO-2026-05-13-20-01-57.jpg" alt="Girls at a community workshop" />
+                <div class="gi-photo reveal d1">
+                    <img src="image/PHOTO-2026-05-13-20-01-57.jpg" alt="Students at a community workshop" />
                 </div>
             </div>
         </div>
@@ -348,17 +363,17 @@
     <section class="gi-split flip s3" id="partner">
         <div class="container">
             <div class="gi-split-inner">
-                <div class="gi-text">
+                <div class="gi-text reveal">
                     <span class="section-tag">Way Two &nbsp;·&nbsp; Partner</span>
                     <h2>Host an event. <em>Amplify</em> our reach.</h2>
-                    <p class="lead">Partner with us to bring EquiFlow's mission to your community. We work with schools, organizations, and individuals to host fundraisers, health workshops, and speaking engagements that expand our impact.</p>
+                    <p class="lead">Partner with us to bring Equiflow's mission to your community. We work with schools, organizations, and individuals to host fundraisers, health workshops, and speaking engagements that expand our impact.</p>
                     <div class="gi-actions">
                         <a href="mailto:equiflow.connect@gmail.com?subject=Fundraiser Hosting" class="gi-action-btn">Host a Fundraiser <span>→</span></a>
                         <a href="mailto:equiflow.connect@gmail.com?subject=Workshop Hosting" class="gi-action-btn">Host a Workshop <span>→</span></a>
                         <a href="mailto:equiflow.connect@gmail.com?subject=Speaking Engagement" class="gi-action-btn">Book a Speaker <span>→</span></a>
                     </div>
                 </div>
-                <div class="gi-photo">
+                <div class="gi-photo reveal d1">
                     <img src="image/PHOTO-2026-05-13-20-02-27.jpg" alt="Community event" />
                 </div>
             </div>
@@ -369,17 +384,17 @@
     <section class="gi-split s1" id="give">
         <div class="container">
             <div class="gi-split-inner">
-                <div class="gi-text">
+                <div class="gi-text reveal">
                     <span class="section-tag">Way Three &nbsp;·&nbsp; Give</span>
-                    <h2>Your dollars go directly to <em>girls.</em></h2>
-                    <p class="lead">Every dollar you donate removes a financial barrier standing between a girl and her education. We fund school supplies, scholarships, and menstrual health products — the things that keep girls in school.</p>
+                    <h2>Your dollars go directly to <em>students.</em></h2>
+                    <p class="lead">Every dollar you donate removes a financial barrier standing between a student and her education. We fund school supplies, scholarships, and menstrual health products   the things that keep students in school.</p>
                     <div class="gi-actions">
                         <a href="https://docs.google.com/forms/d/1ufZauH4xaZ37Nz5kRHjh_QIL51TuNn06vASEfGitVos/viewform" target="_blank" rel="noopener" class="gi-action-btn">Donate Now <span>→</span></a>
                         <a href="mailto:equiflow.connect@gmail.com?subject=Fundraising Inquiry" class="gi-action-btn">Start a Fundraiser <span>→</span></a>
                     </div>
                 </div>
-                <div class="gi-photo">
-                    <img src="image/IMG_0309.png" alt="Girls with health kits" />
+                <div class="gi-photo reveal d1">
+                    <img src="image/IMG_0309.png" alt="Students with health kits" />
                 </div>
             </div>
         </div>
@@ -388,10 +403,9 @@
     <!-- CTA -->
     <section class="gi-cta">
         <div class="container">
-            <span class="eyebrow-cta">Take Action Today</span>
-            <h2>Every action keeps a girl in school.</h2>
-            <p>Donate, volunteer, or partner with us. Together we remove every barrier between a girl and her future.</p>
-            <div class="cta-btns">
+            <h2 class="reveal">Every action keeps a student in school.</h2>
+            <p class="reveal d1">Donate, volunteer, or partner with us. Together we remove every barrier between a student and her future.</p>
+            <div class="cta-btns reveal d2">
                 <a href="https://docs.google.com/forms/d/1ufZauH4xaZ37Nz5kRHjh_QIL51TuNn06vASEfGitVos/viewform" target="_blank" rel="noopener" class="cta-btn-white">Donate Now</a>
                 <a href="mailto:equiflow.connect@gmail.com" class="cta-btn-outline">Contact Us</a>
                 <a href="partner.html" class="cta-btn-outline">Partner With Us</a>
@@ -400,47 +414,22 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <div>
-                    <img src="image/logo-clean.png" alt="Project EquiFlow" class="footer-logo-img" />
-                    <p class="footer-tagline">Project EquiFlow is working for a world where every girl can learn and choose her own future.</p>
-                    <div class="footer-contact-block">
-                        <p>Contact Us</p>
-                        <a href="mailto:equiflow.connect@gmail.com">equiflow.connect@gmail.com</a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h4>Take Action</h4>
-                    <ul>
-                        <li><a href="https://docs.google.com/forms/d/1ufZauH4xaZ37Nz5kRHjh_QIL51TuNn06vASEfGitVos/viewform" target="_blank" rel="noopener">Donate</a></li>
-                        <li><a href="volunteer.html">Volunteer</a></li>
-                        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScfsn3H9LZ4NnRd0ORk6OgTbW1NsHnHxJmTMsAm6yLCFaHRUA/viewform?usp=publish-editor" target="_blank" rel="noopener">Start a Chapter</a></li>
-                        <li><a href="partner.html">Partner With Us</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>About Us</h4>
-                    <ul>
-                        <li><a href="mission.html">Our Mission</a></li>
-                        <li><a href="program.html">Our Programs</a></li>
-                        <li><a href="mission.html#beliefs">Core Beliefs</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Follow Us</h4>
-                    <ul>
-                        <li><a href="https://www.instagram.com/projectequiflow/?__d=11%252F" target="_blank" rel="noopener">Instagram</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Project EquiFlow. All Rights Reserved. &nbsp;&middot;&nbsp; A 501(c)(3) nonprofit organization.</p>
-                <span class="footer-ein">EIN: 39-4977771</span>
-            </div>
+      <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-quote">"Education is the most powerful weapon which you can use to change the world."</p>
+        <span class="footer-quote-attr">&mdash; Nelson Mandela</span>
+      </div>
+      <div class="footer-right">
+        <div class="footer-social">
+          <a href="https://www.instagram.com/projectequiflow/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
         </div>
-    </footer>
+        <p class="footer-copy">&copy; 2025 Project Equiflow. All rights reserved.<br>All images taken by PEF members and volunteers.</p>
+      </div>
+    </div>
+  </footer>
 
     <script>
         const header = document.getElementById('site-header');
@@ -465,5 +454,6 @@
             });
         });
     </script>
+<script src="shared.js"></script>
 </body>
 </html>
