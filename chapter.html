@@ -445,6 +445,10 @@
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: none; }
     .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+      @media (max-width: 600px) {
+      .chapter-hero-content { padding: 110px 24px 60px; max-width: 100%; }
+      .chapter-hero-h1 { font-size: clamp(3.2rem, 15vw, 4.6rem); }
+    }
   </style>
 </head>
 <body>
@@ -460,6 +464,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="mission.html">About</a></li>
           <li><a href="program.html">Programs</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
           
           <li><a href="chapter.html">Get Involved</a></li>
           <li><a href="why-education.html">FAQs</a></li>
@@ -704,5 +709,6 @@
     });
   </script>
 <script src="shared.js"></script>
+  <script src="mobile-nav.js"></script>
 </body>
 </html>

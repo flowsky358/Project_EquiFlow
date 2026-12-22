@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Women working full time earned 84 cents for every dollar earned by men in 2025; Black women earned 64 cents.">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F47B5A"/><stop offset="1" stop-color="#FFB59B"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#g)"/>
+<circle cx="1040" cy="120" r="260" fill="#fff" opacity=".10"/><circle cx="120" cy="820" r="220" fill="#fff" opacity=".10"/>
+<g font-family="'DM Sans','Helvetica Neue',Arial,sans-serif" fill="#fff">
+<text x="100" y="170" font-size="34" font-weight="700" letter-spacing="6" opacity=".9">2025 EARNINGS, FULL-TIME WORKERS</text>
+<text x="92" y="470" font-size="330" font-weight="900" letter-spacing="-12">84&#162;</text>
+<text x="100" y="545" font-size="46" font-weight="500">for every $1 earned by men</text>
+<rect x="100" y="620" width="1000" height="26" rx="13" fill="#fff" opacity=".3"/>
+<rect x="100" y="620" width="840" height="26" rx="13" fill="#fff"/>
+<rect x="100" y="700" width="1000" height="26" rx="13" fill="#fff" opacity=".3"/>
+<rect x="100" y="700" width="640" height="26" rx="13" fill="#5BC4AE"/>
+<text x="100" y="772" font-size="34" font-weight="700">Black women: 64&#162;</text>
+<text x="100" y="602" font-size="34" font-weight="700" opacity="0">.</text>
+</g></svg>

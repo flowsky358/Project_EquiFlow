@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Voices | Project Equiflow</title>
+  <meta name="description" content="Research, reporting, and real talk on education and equity, written by the student advocates of Project Equiflow's Advocacy Program.">
+  <link rel="icon" type="image/png" href="image/logo-clean.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    :root {
+      --coral:  #F47B5A;
+      --teal:   #5BC4AE;
+      --dark:   #000000;
+      --brown:  #3F211E;
+      --yellow: #FFE165;
+      --cream:  #FFF6F0;
+      --white:  #fff;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--dark); line-height: 1.7; background: #fff; overflow-x: hidden; }
+    body.reader-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: transparent; transition: background 0.3s, box-shadow 0.3s; }
+    .nav.scrolled { background: rgba(255,245,240,0.97); box-shadow: 0 1px 0 rgba(63,33,30,0.12); }
+    .nav-inner { max-width: 1400px; margin: 0 auto; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo img { height: 56px; width: auto; }
+    .nav-right { display: flex; align-items: center; gap: 32px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links li a { font-size: 0.9rem; font-weight: 400; color: rgba(255,255,255,0.9); letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav.scrolled .nav-links li a { color: var(--dark); }
+    .nav-links li a:hover { color: var(--yellow); }
+    .nav.scrolled .nav-links li a:hover, .nav-links li a.active, .nav.scrolled .nav-links li a.active { color: var(--coral); }
+    .nav-links li a.active { font-weight: 600; }
+    .nav-cta { display: flex; align-items: center; }
+    .nav-cta a { color: rgba(255,255,255,0.9); padding: 9px 22px; border-radius: 50px; font-weight: 600; letter-spacing: 0.03em; font-size: 0.85rem; border: 1.5px solid rgba(255,255,255,0.5); transition: border-color 0.2s, color 0.2s, background 0.2s; white-space: nowrap; }
+    .nav.scrolled .nav-cta a { border-color: var(--dark); color: var(--dark); }
+    .nav-cta a:hover { border-color: rgba(255,255,255,0.9); color: #fff; }
+    .nav.scrolled .nav-cta a:hover { background: var(--dark); color: #fff; }
+    @media (max-width: 860px) { .nav-links { display: none; } .nav-inner { padding: 0 24px; } }
+
+    /* HERO */
+    .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('image/IMG_4884.jpg'); background-size: cover; background-position: center 38%; z-index: 0; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(63,33,30,0.82) 0%, rgba(63,33,30,0.5) 55%, rgba(63,33,30,0.55) 100%); z-index: 1; }
+    .hero-content { position: relative; z-index: 2; padding: 140px 72px 90px; max-width: 980px; }
+    .hero-eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 14px; }
+    .hero-h1 { font-weight: 900; font-size: clamp(4.5rem, 11vw, 9.5rem); color: #fff; line-height: 0.9; letter-spacing: -0.04em; margin-bottom: 26px; }
+    .hero-h1 .script { font-family: 'Pacifico', cursive; font-weight: 400; font-size: clamp(2rem, 4vw, 3.8rem); color: var(--yellow); display: block; line-height: 1.2; letter-spacing: 0; margin-bottom: 2px; }
+    .hero-sub { font-size: clamp(1.1rem, 1.6vw, 1.4rem); color: rgba(255,255,255,0.88); max-width: 620px; line-height: 1.7; margin-bottom: 32px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; padding: 14px 30px; border-radius: 999px; letter-spacing: 0.01em; transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s; border: 2px solid transparent; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover { background: #fff; color: var(--coral); }
+    .btn-ghost { border-color: rgba(255,255,255,0.7); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-dark:hover { background: #fff; color: var(--dark); }
+    .btn-outline-dark { border-color: var(--dark); color: var(--dark); }
+    .btn-outline-dark:hover { background: var(--dark); color: #fff; }
+    @media (max-width: 760px) { .hero-content { padding: 120px 24px 64px; } }
+
+    /* WAVE */
+    .wave-sep { display: block; line-height: 0; overflow: hidden; }
+    .wave-sep svg { display: block; width: 100%; height: 72px; }
+
+    /* FEATURED */
+    .featured { background: var(--brown); color: #fff; }
+    .featured-inner { max-width: 1200px; margin: 0 auto; padding: 84px 48px 96px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center; }
+    .featured-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .featured-label::before { content: ''; width: 28px; height: 2px; background: var(--yellow); }
+    .featured h2 { font-weight: 900; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 18px; }
+    .featured h2 a:hover { color: var(--yellow); }
+    .featured-by { font-size: 0.95rem; font-weight: 600; color: #FFB59B; margin-bottom: 18px; }
+    .featured p.ex { color: rgba(255,255,255,0.78); font-size: 1.08rem; line-height: 1.8; margin-bottom: 30px; max-width: 520px; }
+    .featured-img { border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
+    .featured-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+    .featured-img:hover img { transform: scale(1.04); }
+    @media (max-width: 900px) { .featured-inner { grid-template-columns: 1fr; gap: 40px; padding: 64px 24px 72px; } .featured-img { order: -1; } }
+
+    /* STORIES */
+    .stories { background: var(--cream); padding: 96px 0 104px; }
+    .stories-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .stories-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+    .stories-head h2 { font-weight: 900; font-size: clamp(2.2rem, 4vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+    .stories-head h2 em { font-family: 'Pacifico', cursive; font-style: normal; font-weight: 400; color: var(--coral); }
+    .stories-head p { color: rgba(63,33,30,0.75); font-size: 1.1rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 48px; }
+    .chip { border: 1.5px solid rgba(63,33,30,0.25); background: transparent; color: var(--brown); font-weight: 600; font-size: 0.9rem; padding: 9px 20px; border-radius: 999px; transition: all 0.2s; }
+    .chip:hover { border-color: var(--dark); }
+    .chip[aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .card { background: #fff; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 0 rgba(63,33,30,0.04), 0 12px 32px rgba(63,33,30,0.07); transition: transform 0.3s, box-shadow 0.3s; animation: rise 0.5s both; }
+    .card:hover, .card:focus-visible { transform: translateY(-6px); box-shadow: 0 2px 0 rgba(63,33,30,0.04), 0 22px 48px rgba(63,33,30,0.14); outline: none; }
+    .card:focus-visible { box-shadow: 0 0 0 3px var(--coral), 0 22px 48px rgba(63,33,30,0.14); }
+    .card-img { aspect-ratio: 4/3; overflow: hidden; background: #f0e6e0; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+    .card:hover .card-img img { transform: scale(1.06); }
+    .card-body { padding: 24px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-size: 0.78rem; color: rgba(63,33,30,0.6); font-weight: 600; }
+    .tag { background: rgba(244,123,90,0.14); color: #C2502F; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .card h3 { font-weight: 800; font-size: 1.28rem; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 8px; color: var(--dark); }
+    .card .by { font-size: 0.88rem; font-weight: 600; color: var(--coral); margin-bottom: 12px; }
+    .card .ex { font-size: 0.95rem; color: rgba(63,33,30,0.75); line-height: 1.65; margin-bottom: 20px; }
+    .card-link { margin-top: auto; font-weight: 700; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; color: var(--dark); }
+    .card-link i { transition: transform 0.2s; font-size: 0.8rem; }
+    .card:hover .card-link i { transform: translateX(5px); }
+    .empty { text-align: center; color: rgba(63,33,30,0.6); padding: 40px 0; grid-column: 1/-1; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .stories-inner { padding: 0 24px; } .stories { padding: 72px 0 80px; } }
+
+    /* CTA */
+    .cta-sec { background: #fff; padding: 96px 0 104px; }
+    .cta-panel { max-width: 1100px; margin: 0 auto; background: var(--teal); border-radius: 32px; padding: 72px 56px; text-align: center; position: relative; overflow: hidden; }
+    .cta-panel::before, .cta-panel::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.18); }
+    .cta-panel::before { width: 320px; height: 320px; top: -120px; right: -80px; }
+    .cta-panel::after { width: 220px; height: 220px; bottom: -90px; left: -60px; }
+    .cta-panel > * { position: relative; z-index: 1; }
+    .cta-panel h2 { font-weight: 900; font-size: clamp(2.2rem, 4.4vw, 3.6rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 16px; color: var(--dark); }
+    .cta-panel h2 em { font-family: 'Pacifico', cursive; font-style: normal; font-weight: 400; color: #fff; }
+    .cta-panel p { font-size: 1.15rem; max-width: 600px; margin: 0 auto 32px; color: rgba(0,0,0,0.78); }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    @media (max-width: 640px) { .cta-sec { padding: 64px 20px 72px; } .cta-panel { padding: 56px 24px; border-radius: 24px; } }
+
+    /* FOOTER */
+    .footer { background: #F47B5A; padding: 64px 0 48px; position: relative; z-index: 3; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 64px; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .footer-quote { font-size: 1.1rem; color: rgba(255,255,255,0.9); line-height: 1.7; max-width: 440px; }
+    .footer-quote-attr { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 10px; display: block; }
+    .footer-right { text-align: right; }
+    .footer-social { display: flex; gap: 20px; justify-content: flex-end; margin-bottom: 14px; }
+    .footer-social a { color: rgba(255,255,255,0.75); transition: color 0.2s; }
+    .footer-social a:hover { color: #fff; }
+    .footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.58); line-height: 1.65; }
+    @media (max-width: 768px) { .footer-inner { padding: 0 24px; flex-direction: column; } .footer-right { text-align: left; } .footer-social { justify-content: flex-start; } }
+
+    /* READER */
+    .reader { position: fixed; inset: 0; z-index: 2000; background: #fff; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s; outline: none; }
+    .reader.open { opacity: 1; visibility: visible; transform: none; }
+    .reader-bar { position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(63,33,30,0.1); }
+    .reader-bar-inner { max-width: 1100px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .reader-brand { font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; }
+    .reader-brand em { font-family: 'Pacifico', cursive; font-style: normal; font-weight: 400; color: var(--coral); }
+    .reader-close { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--dark); background: transparent; border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 0.88rem; transition: background 0.2s, color 0.2s; }
+    .reader-close:hover { background: var(--dark); color: #fff; }
+    .article { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
+    .article-tag { display: inline-block; margin-bottom: 18px; }
+    .article h1 { font-weight: 900; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .article-by { font-size: 1rem; color: rgba(63,33,30,0.7); margin-bottom: 36px; }
+    .article-by strong { color: var(--coral); font-weight: 700; }
+    .article-figure { margin: 0 -40px 44px; border-radius: 22px; overflow: hidden; background: #f0e6e0; }
+    .article-figure img { width: 100%; max-height: 520px; object-fit: cover; }
+    .article-body p { font-size: 1.15rem; line-height: 1.9; color: #2b1d1a; margin-bottom: 1.5em; }
+    .article-body p:first-child { font-size: 1.3rem; line-height: 1.75; font-weight: 500; color: var(--dark); }
+    .article-end { margin: 48px 0 0; padding-top: 28px; border-top: 2px solid var(--coral); font-size: 0.95rem; color: rgba(63,33,30,0.7); }
+    .article-end strong { color: var(--dark); }
+    .more { max-width: 1100px; margin: 0 auto; padding: 24px 32px 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .more a { display: block; border: 1.5px solid rgba(63,33,30,0.16); border-radius: 18px; padding: 22px 26px; transition: border-color 0.2s, transform 0.2s, background 0.2s; }
+    .more a:hover { border-color: var(--coral); background: var(--cream); transform: translateY(-3px); }
+    .more small { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); margin-bottom: 8px; }
+    .more span { font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+    .more a:last-child { text-align: right; }
+    .more a.hidden { visibility: hidden; }
+    @media (max-width: 860px) { .article-figure { margin: 0 0 36px; } .more { grid-template-columns: 1fr; } .more a:last-child { text-align: left; } }
+    @media (max-width: 560px) { .reader-bar-inner { padding: 12px 18px; } }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="image/download-2.jpg" alt="Project Equiflow" style="height:56px;width:auto;display:block;">
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="mission.html">About</a></li>
+          <li><a href="program.html">Programs</a></li>
+          <li><a href="advocacy.html">Advocacy</a></li>
+          <li><a href="chapter.html">Get Involved</a></li>
+          <li><a href="why-education.html">FAQs</a></li>
+        </ul>
+        <div class="nav-cta"><a href="https://docs.google.com/forms/d/1ufZauH4xaZ37Nz5kRHjh_QIL51TuNn06vASEfGitVos/viewform" target="_blank" rel="noopener">Support Us</a></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Advocacy Program</p>
+      <h1 class="hero-h1 reveal d1"><span class="script">Student</span>Voices</h1>
+      <p class="hero-sub reveal d2">Research, reporting, and real talk on the issues shaping education and equity, written by the student advocates of Project Equiflow.</p>
+      <div class="hero-btns reveal d3">
+        <a href="#stories" class="btn btn-coral">Read the stories <i class="fa-solid fa-arrow-down"></i></a>
+        <a href="mailto:equiflow.connect@gmail.com?subject=Advocacy%20Program%20Submission" class="btn btn-ghost">Share your work</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURED -->
+  <section class="featured" id="featured" aria-label="Featured story"></section>
+
+  <!-- STORIES -->
+  <section class="stories" id="stories">
+    <div class="stories-inner">
+      <div class="stories-head reveal">
+        <p class="eyebrow">The Latest</p>
+        <h2>Stories from our <em>advocates</em></h2>
+        <p>Every piece is researched, sourced, and written by a student. Pick a story to read it in full.</p>
+      </div>
+      <div class="filters reveal d1" id="filters" role="group" aria-label="Filter stories by topic"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <div class="cta-panel reveal">
+      <h2>Have something <em>to say?</em></h2>
+      <p>Our Advocacy Program gives students a platform to research the issues they care about and publish their voice. Your story could be next.</p>
+      <div class="cta-btns">
+        <a href="mailto:equiflow.connect@gmail.com?subject=Advocacy%20Program%20Submission" class="btn btn-dark">Share your work</a>
+        <a href="program.html#advocacy" class="btn btn-outline-dark">About the program</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-quote">"Education is the most powerful weapon which you can use to change the world."</p>
+        <span class="footer-quote-attr">&mdash; Nelson Mandela</span>
+      </div>
+      <div class="footer-right">
+        <div class="footer-social">
+          <a href="https://www.instagram.com/projectequiflow/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+        <p class="footer-copy">&copy; 2025 Project Equiflow. All rights reserved.<br>Articles written by student advocates of the Project Equiflow Advocacy Program.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- READER -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title" tabindex="-1" aria-hidden="true">
+    <div class="reader-bar">
+      <div class="reader-bar-inner">
+        <span class="reader-brand">Student <em>Voices</em></span>
+        <button class="reader-close" id="r-close" type="button"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+    </div>
+    <article class="article">
+      <span class="tag article-tag" id="r-tag"></span>
+      <h1 id="r-title"></h1>
+      <p class="article-by" id="r-by"></p>
+      <figure class="article-figure"><img id="r-img" src="" alt=""></figure>
+      <div class="article-body" id="r-body"></div>
+      <p class="article-end" id="r-end"></p>
+    </article>
+    <nav class="more" id="r-more" aria-label="More stories"></nav>
+  </div>
+
+  <script type="application/json" id="data">[{"id": 1, "title": "Five Years Without a Classroom: Afghanistan's Ban on Girls' Education", "author": "Zara A.", "cat": "education", "catLabel": "Education", "img": "image/advocacy/advocacy-01.jpg", "alt": "Two women read a book together beside a window, with a city street visible outside.", "mins": 2, "excerpt": "In August 2026, UNICEF marked a grim anniversary. In the five years since the Taliban returned to power, more than 2.6 million girls in Afghanistan have been denied…", "paras": ["In August 2026, UNICEF marked a grim anniversary. In the five years since the Taliban returned to power, more than 2.6 million girls in Afghanistan have been denied a secondary education (UNICEF). Afghanistan is now the only country in the world that formally bars girls and women from secondary and higher education (UNESCO, via Dhaka Tribune).", "The restrictions came quickly. Within weeks of recapturing Kabul in August 2021, the Taliban barred girls from attending school beyond the sixth grade, and in December 2022 women were also banned from universities (Nation Africa; Dhaka Tribune). Taliban officials have repeatedly described the ban as temporary, yet it remains in place more than four years later (AFP, via Arab News).", "The ban has erased two decades of progress. Access to schooling for girls was severely limited in 2001, but by 2021 nearly one million girls were enrolled in secondary education (Associated Press). According to UNESCO's Hoda Jaberian, much of that progress \"has been completely reversed\" (Associated Press).", "The consequences reach far beyond the classroom. UNICEF warns that girls who are not in school are more likely to be forced into child labor or early marriage and face a higher risk of abuse (UNICEF USA). An April 2026 UNICEF analysis found that Afghanistan could lose up to 20,000 women teachers and 5,400 female health workers by 2030, because no new generation of trained women will be able to replace them (UNICEF). In a country where many women can only be treated by female doctors, this shortage threatens the health of an entire population.", "Despite the risks, Afghan girls have not been silent. As recently as February 2026, girls returned to the streets of Kabul to demand their right to learn (Nation Africa). Some families now teach their daughters at home, and international organizations support community-based classes held in private homes (AFP; UNESCO).", "The future of Afghanistan's girls depends on sustained international pressure. Every year the ban continues, another class of girls ages out of the chance to finish school. As UNICEF Executive Director Catherine Russell has urged, the de facto authorities must lift the ban, and the world must not look away (UNICEF)."]}, {"id": 2, "title": "Louisiana v. Callais: What the Supreme Court's Ruling Means for the Voting Rights Act", "author": "Danielle O.", "cat": "law", "catLabel": "Voting & Law", "img": "image/advocacy/advocacy-02.jpg", "alt": "Demonstrators holding fair-maps and voting-rights signs on the steps of the U.S. Supreme Court.", "mins": 2, "excerpt": "On April 29, 2026, the U.S. Supreme Court issued a 6-3 decision in Louisiana v. Callais, one of the most significant voting rights cases in decades (American…", "paras": ["On April 29, 2026, the U.S. Supreme Court issued a 6-3 decision in Louisiana v. Callais, one of the most significant voting rights cases in decades (American Constitution Society). The ruling struck down Louisiana's second majority-Black congressional district as an unconstitutional racial gerrymander, and it changed how courts evaluate claims under Section 2 of the Voting Rights Act of 1965 (ABC News; Christian Science Monitor).", "Section 2 prohibits voting practices that discriminate on the basis of race, color, or membership in a language minority group (National Constitution Center). For decades, it has been used to challenge election maps that dilute the voting power of minority communities. In Louisiana, roughly one-third of the population is Black. After a federal court found that the state's 2022 map likely violated Section 2, Louisiana drew a new map with two majority-Black districts, which a group of voters then challenged as racially discriminatory (Christian Science Monitor; League of Women Voters).", "Writing for the majority, Justice Samuel Alito held that because the Voting Rights Act did not require Louisiana to create an additional majority-minority district, complying with Section 2 could not justify the state's use of race (Faegre Drinker). The Court did not strike down Section 2 itself, but it created a stricter framework that future challengers must meet (Christian Science Monitor). Justice Clarence Thomas wrote separately that he would go further and hold that Section 2 does not regulate districting at all (NOTUS).", "Reactions have been sharply divided. Supporters of the ruling argue that the Court was simply updating its interpretation of the law rather than overturning it (NCSL). Justice Elena Kagan, however, wrote in dissent that the decision is the \"latest chapter in the majority's now-completed demolition of the Voting Rights Act\" (American Constitution Society). The NAACP Legal Defense Fund warned that the ruling threatens the political power of Black communities (NAACP LDF).", "Callais follows two earlier decisions that narrowed the Voting Rights Act: Shelby County v. Holder in 2013, which ended the requirement that certain states obtain federal approval before changing voting rules, and Brnovich v. DNC in 2021, which limited Section 2 challenges to voting laws (Bloomberg Government). Since the 1980s, Section 2 has helped improve representation on city councils, school boards, and county commissions nationwide (Equal Justice Initiative). How lower courts apply the new standard will determine how much of that protection remains."]}, {"id": 3, "title": "The SAVE America Act and the Married Women Who Could Be Caught in the Middle", "author": "Rachel K.", "cat": "law", "catLabel": "Voting & Law", "img": "image/advocacy/advocacy-03.jpg", "alt": "A woman signs a marriage contract beside a pair of wedding rings.", "mins": 2, "excerpt": "On February 12, 2026, the U.S. House of Representatives passed the SAVE America Act, just 13 days after it was introduced (National Women's Law Center). The bill…", "paras": ["On February 12, 2026, the U.S. House of Representatives passed the SAVE America Act, just 13 days after it was introduced (National Women's Law Center). The bill would require Americans to provide documentary proof of citizenship to register to vote and a government-issued photo ID to cast a ballot (PolitiFact). While the debate has focused largely on election security, one group has drawn particular attention: married women who changed their last names.", "The concern is straightforward. Under the bill, acceptable proof of citizenship includes documents such as a passport or birth certificate (Black Enterprise). A woman who took her spouse's name at marriage may have a birth certificate that no longer matches her legal name. According to a 2023 Pew Research survey, 79% of married women in opposite-sex marriages took their spouse's last name, compared with about 5% of men (PolitiFact). Senator Amy Klobuchar has argued that the bill creates \"bureaucratic hurdles\" for the 69 million women who changed their names at marriage (PolitiFact).", "Supporters of the bill respond that its goal is to ensure that only eligible citizens register and vote, and that it requires states to create processes for resolving name discrepancies (Black Enterprise; NPR). The bill also allows registrants to sign an affidavit in some cases (PolitiFact). Election law experts told PolitiFact that the legislation does not take away women's right to vote, but it does add procedural steps (PolitiFact). For voters without a passport, those steps matter; more than half of Americans do not have one, according to a 2023 YouGov survey (NPR).", "The concerns are not purely hypothetical. Opponents point to New Hampshire, where a state proof-of-citizenship law has reportedly created obstacles for some women (PolitiFact). Several other states, including Florida, Mississippi, South Dakota, and Utah, enacted their own proof-of-citizenship measures in 2026, following Wyoming in 2025 (NC Newsline). Even within the Senate majority, Senator Lisa Murkowski has raised concerns about the bill's effect on married women (Louisiana Illuminator).", "Whatever happens to the federal bill, the debate raises an important question: when a voting rule affects one group far more than another, is it truly neutral? Voters who have changed their names can prepare now by checking that their registration information matches their current documents."]}, {"id": 4, "title": "Japan's First Female Prime Minister: A Milestone With Complications", "author": "Sophie N.", "cat": "global", "catLabel": "Global", "img": "image/advocacy/advocacy-04.jpg", "alt": "Lawmakers applaud in Japan's parliament as Sanae Takaichi is elected prime minister.", "mins": 2, "excerpt": "On October 21, 2025, Japan's parliament elected Sanae Takaichi as the country's first female prime minister (NBC News; The Standard). Her election shattered one of…", "paras": ["On October 21, 2025, Japan's parliament elected Sanae Takaichi as the country's first female prime minister (NBC News; The Standard). Her election shattered one of the most persistent political glass ceilings in the developed world. Yet it also raised a difficult question: does a woman's rise to power automatically advance women's rights?", "Takaichi's path to power was unusual. She does not come from a political family and was first elected to parliament in 1993 as an independent representing her hometown of Nara (NPR). She later joined the Liberal Democratic Party and became a protégé of the late Prime Minister Shinzo Abe. She has openly said she admires Margaret Thatcher, Britain's first female prime minister (NBC News; NPR).", "Her victory is significant in a country where women remain badly underrepresented in leadership. As of late 2024, Japan had just 13 female CEOs, fewer than 1% of companies listed on the Tokyo Stock Exchange's prime market (Fortune). Takaichi did appoint Satsuki Katayama as Japan's first female finance minister (Dawn). However, she named only two women to her cabinet, meaning women make up just 16% of it, compared with 36% to 61% in Nordic governments (Jerusalem Post).", "Takaichi's policy positions have also drawn criticism from women's rights advocates. She has opposed proposals that would allow married couples in Japan to keep separate surnames, a change many working women have long sought. She also opposes same-sex marriage and supports keeping succession to Japan's imperial throne limited to men (People, via Yahoo News). Observers have noted that she is unlikely to make gender equality a priority (CNN, via Yahoo News).", "This tension is not unique to Japan. Around the world, the first women to reach the highest offices have come from across the political spectrum, and their policies have varied widely. Representation and advocacy are related but not identical: one opens the door, and the other determines what happens once it is open.", "Takaichi's election proves that a woman can lead Japan. Whether it will make it easier for the next generation of Japanese women to follow her depends on what changes, or does not change, during her time in office."]}, {"id": 5, "title": "Three Times the Risk: The Persistent Crisis of Black Maternal Mortality", "author": "Imani B.", "cat": "equity", "catLabel": "Health & Equity", "img": "image/advocacy/advocacy-05.jpg", "alt": "A pregnant woman speaks with a doctor during an exam.", "mins": 2, "excerpt": "In March 2026, the Centers for Disease Control and Prevention released its latest maternal mortality data. The overall picture showed slight improvement: 649 women…", "paras": ["In March 2026, the Centers for Disease Control and Prevention released its latest maternal mortality data. The overall picture showed slight improvement: 649 women died of maternal causes in 2024, compared with 669 in 2023 (CDC). But behind that number lies a disparity that has persisted for decades. In 2024, Black women died at a rate of 44.8 deaths per 100,000 live births, compared with 14.2 for white women and 12.1 for Hispanic women (CDC).", "In other words, Black women in the United States remain roughly three times more likely than white and Hispanic women to die from pregnancy-related complications (Axios). The previous year's data was even more troubling. In 2023, maternal death rates fell for every racial group except Black women, whose rate rose from 49.5 to 50.3 deaths per 100,000 live births (CBS News).", "What makes these numbers especially painful is that most of these deaths could have been prevented. More than 80% of pregnancy-related deaths in the United States are considered preventable (The Century Foundation). Researchers and advocates point to a combination of factors, including unequal access to quality care, chronic health conditions, and bias within the health care system. As one advocate told CBS News, Black women are \"less likely to be listened to in the hospital\" (CBS News). This disparity cuts across income and education levels, which suggests that the problem cannot be explained by poverty alone.", "The tools for tracking and preventing these deaths are also fragile. Georgia, for example, disbanded its Maternal Mortality Review Committee, the body responsible for studying maternal deaths and recommending changes (The Century Foundation). Without reliable data, it becomes far harder to understand why mothers are dying and how to prevent it.", "Solutions exist. Expanding postpartum health coverage, training providers to recognize and address bias, supporting doulas and midwives, and strengthening maternal mortality review committees can all save lives. Above all, the experiences of Black mothers must be taken seriously, both in the hospital and in the halls of government.", "Becoming a mother should not be a life-threatening risk determined by race. Until the gap closes, the progress in national averages tells only part of the story."]}, {"id": 6, "title": "Missing and Unseen: The Crisis of Missing and Murdered Indigenous Women", "author": "Leah B.", "cat": "equity", "catLabel": "Health & Equity", "img": "image/advocacy/advocacy-06.jpg", "alt": "Women in red march along a rural road carrying a banner for missing and murdered Indigenous women.", "mins": 2, "excerpt": "In 2025 alone, 9,687 American Indian and Alaska Native people were reported missing in the United States, according to FBI data released on the National Day of…", "paras": ["In 2025 alone, 9,687 American Indian and Alaska Native people were reported missing in the United States, according to FBI data released on the National Day of Remembrance for Missing and Murdered Indigenous People (ICT News). More than half of them, 5,303, were women, and a majority of those women were under the age of 18 (ICT News). These numbers represent only the cases that were reported; advocates warn that the true total is likely much higher.", "The crisis of Missing and Murdered Indigenous Women (MMIW) has been described by the National Indigenous Women's Resource Center as \"one of the most devastating issues facing Tribal communities\" (NIWRC). State-level data paints a similar picture. In Minnesota, 732 Indigenous people were reported missing in 2025, and 64.3% of those reports involved Indigenous women, even though Indigenous people make up only a small share of the state's population (Minnesota Department of Public Safety).", "The causes of this crisis are rooted in history and policy. Indigenous communities face high rates of poverty, limited law enforcement resources, and a complicated system of jurisdiction in which tribal, state, and federal authorities may each claim or deny responsibility for a case. Families often report that cases involving Indigenous women receive less media attention and fewer investigative resources than cases involving white women.", "The problem extends across borders. In Canada, a national inquiry produced a final report titled Reclaiming Power and Place, and the federal government now publishes annual progress reports on its response to the inquiry's Calls for Justice (Government of Canada).", "In response, Indigenous women and their families have built a powerful grassroots movement. In 2017, the U.S. Senate passed a resolution, secured by Montana's congressional delegation, declaring May 5 the National Day of Awareness for Missing and Murdered Indigenous Women and Relatives (NIWRC). Every year, people wear red and hold rallies to honor those who have been lost. Some states, such as Minnesota, have created dedicated offices to investigate cases and support families (Minnesota Department of Public Safety).", "Awareness is the first step, but it is not enough. Ending this crisis will require consistent funding, better data collection, and cooperation between tribal, state, and federal governments. As the NIWRC puts it, Native women deserve safety, visibility, and justice (NIWRC)."]}, {"id": 7, "title": "The Gender Pay Gap Narrows, But Not for Everyone", "author": "Olivia C.", "cat": "equity", "catLabel": "Health & Equity", "img": "image/advocacy/advocacy-07.svg", "alt": "Graphic: women working full time earned 84 cents for every dollar earned by men in 2025; Black women earned 64 cents.", "mins": 2, "excerpt": "In September 2026, the U.S. Census Bureau released new income data with a rare piece of good news: the gender wage gap narrowed. Women working full time, year-round…", "paras": ["In September 2026, the U.S. Census Bureau released new income data with a rare piece of good news: the gender wage gap narrowed. Women working full time, year-round earned about 84 cents for every dollar earned by men in 2025, up from 81 cents in 2024 (National Women's Law Center). The improvement came after two consecutive years in which the gap had widened (Center for American Progress).", "The progress was real, but it was not shared equally. Black women were the only group of women working full time whose wage gap widened. In 2025, they earned just 64 cents for every dollar paid to white, non-Hispanic men, down from 65 cents the year before (National Women's Law Center). That decline has been steady: Black women earned 69 cents in 2022, 66 cents in 2023, and 65 cents in 2024 (theGrio). Latinas remained even further behind, earning just under 60 cents for every dollar earned by white men (theGrio).", "The numbers look worse when all workers are counted. Among all women, including those who work part time or part of the year, women earned 78 cents for every dollar men earned in 2025, an annual gap of $13,760 (Center for American Progress). Over a career, that difference can add up to hundreds of thousands of dollars in lost earnings, savings, and retirement income.", "Why does the gap persist? Researchers point to several factors: women are concentrated in lower-paying occupations, they take on more unpaid caregiving responsibilities, and they continue to face discrimination in hiring and pay. Even in the same occupation, women earn less than men in nearly every field (Institute for Women's Policy Research).", "Progress has also been painfully slow. According to the Center for American Progress, if the gap continues closing at its pace since 2000, women working full time will not reach pay equality until 2071 (Center for American Progress). Advocates also caution that the 2025 data does not yet reflect the full impact of recent federal policy changes (National Women's Law Center).", "Policies such as pay transparency laws, paid family leave, and affordable child care can help close the gap faster. But the 2025 data makes one thing clear: an improvement in the average is not the same as equality for every woman."]}, {"id": 8, "title": "The CROWN Act: Ending Hair Discrimination in Schools and Workplaces", "author": "Jasmine C.", "cat": "education", "catLabel": "Education", "img": "image/advocacy/advocacy-08.jpg", "alt": "A young student with a bow in her hair works at a computer in a school library.", "mins": 2, "excerpt": "In 2025, Pennsylvania and Rhode Island became the latest states to pass the CROWN Act, bringing the total number of states with some version of the law to 30…", "paras": ["In 2025, Pennsylvania and Rhode Island became the latest states to pass the CROWN Act, bringing the total number of states with some version of the law to 30 (Economic Policy Institute). The CROWN Act, which stands for \"Creating a Respectful and Open World for Natural Hair,\" prohibits race-based hair discrimination in schools, workplaces, and housing (Economic Policy Institute).", "For many Black students and workers, the law addresses a long-standing problem. Natural hairstyles such as braids, locs, and twists have often been labeled \"unprofessional\" or \"distracting\" under dress codes and workplace policies. Students have been sent home from school, removed from extracurricular activities, and disciplined because of hair that grows naturally from their heads. The Economic Policy Institute describes the CROWN Act as a protection against implicit bias that prevents schools and employers from treating whiteness as the standard for success (Economic Policy Institute).", "The movement began in 2019, when California became the first state to sign a CROWN Act into law (GovDocs). In just a few years, the law spread rapidly. Today, 60% of states have passed some version of it (Economic Policy Institute). Even in states without a statewide law, cities such as Charlotte, North Carolina; Columbus, Ohio; and Miami Beach, Florida, have adopted local CROWN protections (Economic Policy Institute).", "At the federal level, however, progress has stalled. A national CROWN Act has been introduced repeatedly in Congress but has never become law (Economic Policy Institute). As a result, whether a student or worker is protected from hair discrimination still depends largely on where they live.", "Advocates argue that this patchwork is not enough. A federal law would ensure that every student, regardless of state, can attend school without being punished for their natural hair. Until then, students can take action locally by reviewing their school's dress code, looking for vague terms such as \"extreme\" or \"unnatural,\" and asking administrators to adopt clear, inclusive policies.", "Hair may seem like a small issue to some, but for many Black students, it is tied to identity, culture, and dignity. No one should have to choose between their education and who they are."]}, {"id": 9, "title": "Woman, Life, Freedom: Iran's Hijab Law and the Women Who Defy It", "author": "Nasrin R.", "cat": "global", "catLabel": "Global", "img": "image/advocacy/advocacy-09.jpg", "alt": "A woman adjusts her headscarf as she crosses a busy city street.", "mins": 2, "excerpt": "In December 2024, Iran was set to enforce one of the harshest dress laws in its history. The \"Law on Protecting the Family through the Promotion of the Culture of…", "paras": ["In December 2024, Iran was set to enforce one of the harshest dress laws in its history. The \"Law on Protecting the Family through the Promotion of the Culture of Chastity and Hijab\" introduced fines and prison sentences of up to 15 years for women and girls who fail to wear a hijab (United Nations). Amnesty International warned that the law even allowed the death penalty for peaceful activism against compulsory veiling (Amnesty International).", "Mandatory hijab is not new in Iran. After the 1979 Islamic Revolution, the hijab became compulsory in public for women and girls over the age of nine (RFE/RL, via ecoi.net). But the new law marked a sharp escalation. Beyond penalties for individual women, it required business owners and even online platforms to monitor and report women's compliance, and imposed heavy fines on those who failed to do so (Femena).", "The law was a direct response to one of the most powerful protest movements in modern Iranian history. In 2022, Mahsa Amini, a young woman arrested for allegedly violating hijab rules, died in police custody. Her death sparked nationwide protests under the slogan \"Woman, Life, Freedom\" (RFE/RL, via ecoi.net). Thousands of women removed their headscarves in public, often at great personal risk.", "The new law moved through Iran's system slowly. Parliament approved it in September 2023, and the Guardian Council, which has final approval over Iran's laws, signed off in September 2024 (Human Rights Watch, via ecoi.net). Then, on December 14, 2024, Iran's Supreme National Security Council intervened to halt the law before it took effect (Brandeis University Crown Center). In January 2025, a government spokesperson said the law had been delayed because some provisions \"could have had serious social consequences\" (AFP, via ecoi.net).", "The pause was widely seen as a sign of the movement's strength. Even senior clerics had criticized the law (RFE/RL, via ecoi.net). Since then, many Iranian women have appeared in public without headscarves, though the existing hijab requirement remains on the books, and observers caution that the threat of enforcement has not disappeared (bne IntelliNews).", "The women of Iran have shown remarkable courage in the face of serious danger. Their struggle is a reminder that the right to make choices about one's own body, including what to wear, is a fundamental human right. United Nations experts have called on Iran to repeal the law and all other legislation that discriminates against women (United Nations)."]}, {"id": 10, "title": "Title IX in 2026: What Students Need to Know", "author": "Grace H.", "cat": "education", "catLabel": "Education", "img": "image/advocacy/advocacy-10.jpg", "alt": "A \"Know Your IX\" graphic with a portrait of Patsy Mink beside the U.S. Capitol dome and a Title IX document.", "mins": 2, "excerpt": "In September 2026, the U.S. Department of Education formally removed the 2024 Title IX Rule from federal regulations, officially restoring the framework it had been…", "paras": ["In September 2026, the U.S. Department of Education formally removed the 2024 Title IX Rule from federal regulations, officially restoring the framework it had been enforcing since early 2025 (Holland & Knight). For students, the change finalizes a confusing period in which the rules governing sex discrimination and sexual harassment at school shifted several times in just two years.", "Title IX, passed in 1972, prohibits sex discrimination in any education program that receives federal funding. It is best known for expanding opportunities for girls in sports, but it also requires schools to respond to sexual harassment and assault. The specific rules for how schools must do so are set by federal regulations, which can change from one administration to the next.", "In April 2024, the Department of Education released a new Title IX rule that changed several key procedures (Bryan Cave Leighton Paisner). The rule was blocked by courts in multiple states, and on January 9, 2025, a federal court in Kentucky vacated it nationwide in Tennessee v. Cardona (Holland & Knight; McGuireWoods). Weeks later, the Department of Education confirmed that it would enforce the 2020 Title IX Rule instead (McGuireWoods).", "Under the 2020 rule, schools must follow specific procedures when responding to sexual harassment, including a defined standard for what counts as harassment, procedural protections for both the student who reports and the student accused, and supportive measures for complainants (U.S. Department of Education). One major difference from the 2024 rule concerns college hearings: the 2024 rule had allowed schools to opt out of live hearings with cross-examination, while the 2020 rule requires them (Ballard Spahr). The reinstated rule also limits Title IX sexual harassment claims to those based on sex assigned at birth (Ballard Spahr).", "These rules remain the subject of debate. Supporters of the 2020 framework argue that it protects due process and fairness for everyone involved. Critics argue that its procedures, particularly cross-examination, may discourage survivors from coming forward.", "Regardless of where one stands, every student should know their rights. Every school that receives federal funding must have a Title IX coordinator, and students can ask for that person's contact information at any time. Students who experience harassment can request supportive measures, such as schedule changes, even if they do not file a formal complaint. Knowing these options is the first step toward using them."]}]</script>
+  <script>
+    (function () {
+      var STORIES = JSON.parse(document.getElementById('data').textContent);
+      var CATS = [['all', 'All stories'], ['education', 'Education'], ['law', 'Voting & Law'], ['global', 'Global'], ['equity', 'Health & Equity']];
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var byId = {}; STORIES.forEach(function (s) { byId[s.id] = s; });
+
+      // NAV
+      var nav = $('nav');
+      var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 60); };
+      window.addEventListener('scroll', onScroll); onScroll();
+
+      // FEATURED
+      var f = STORIES[0];
+      $('featured').innerHTML =
+        '<div class="featured-inner">' +
+          '<div><p class="featured-label">Featured story</p>' +
+          '<h2><a href="#story-' + f.id + '">' + esc(f.title) + '</a></h2>' +
+          '<p class="featured-by">' + esc(f.catLabel) + ' &middot; By ' + esc(f.author) + '</p>' +
+          '<p class="ex">' + esc(f.excerpt) + '</p>' +
+          '<a class="btn btn-coral" href="#story-' + f.id + '">Read the story <i class="fa-solid fa-arrow-right"></i></a></div>' +
+          '<a class="featured-img" href="#story-' + f.id + '" tabindex="-1" aria-hidden="true"><img src="' + f.img + '" alt=""></a>' +
+        '</div>';
+
+      // FILTERS + GRID
+      var rest = STORIES.slice(1), active = 'all';
+      function renderGrid() {
+        var list = rest.filter(function (s) { return active === 'all' || s.cat === active; });
+        $('grid').innerHTML = list.length ? list.map(function (s, i) {
+          return '<a class="card" href="#story-' + s.id + '" style="animation-delay:' + (i * 60) + 'ms">' +
+            '<div class="card-img"><img loading="lazy" src="' + s.img + '" alt="' + esc(s.alt) + '"></div>' +
+            '<div class="card-body">' +
+              '<div class="card-meta"><span class="tag">' + esc(s.catLabel) + '</span><span>' + s.mins + ' min read</span></div>' +
+              '<h3>' + esc(s.title) + '</h3>' +
+              '<p class="by">By ' + esc(s.author) + '</p>' +
+              '<p class="ex">' + esc(s.excerpt) + '</p>' +
+              '<span class="card-link">Read story <i class="fa-solid fa-arrow-right"></i></span>' +
+            '</div></a>';
+        }).join('') : '<p class="empty">No other stories in this topic yet.</p>';
+      }
+      $('filters').innerHTML = CATS.map(function (c) {
+        return '<button class="chip" type="button" data-cat="' + c[0] + '" aria-pressed="' + (c[0] === 'all') + '">' + c[1] + '</button>';
+      }).join('');
+      $('filters').addEventListener('click', function (e) {
+        var b = e.target.closest('.chip'); if (!b) return;
+        active = b.getAttribute('data-cat');
+        [].forEach.call($('filters').children, function (x) { x.setAttribute('aria-pressed', x === b); });
+        renderGrid();
+      });
+      renderGrid();
+
+      // READER
+      var reader = $('reader'), lastFocus = null, currentId = null;
+      function openStory(id) {
+        var s = byId[id]; if (!s) return closeStory(true);
+        currentId = id;
+        $('r-tag').textContent = s.catLabel;
+        $('r-title').textContent = s.title;
+        $('r-by').innerHTML = 'Informational article by <strong>' + esc(s.author) + '</strong> &middot; ' + s.mins + ' min read';
+        $('r-img').src = s.img; $('r-img').alt = s.alt;
+        $('r-body').innerHTML = s.paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+        $('r-end').innerHTML = 'Written by <strong>' + esc(s.author) + '</strong> for the Project Equiflow Advocacy Program. Opinions expressed are the author&rsquo;s own.';
+        var prev = byId[id - 1], next = byId[id + 1];
+        $('r-more').innerHTML =
+          (prev ? '<a href="#story-' + prev.id + '"><small><i class="fa-solid fa-arrow-left"></i> Previous story</small><span>' + esc(prev.title) + '</span></a>' : '<a class="hidden" aria-hidden="true"></a>') +
+          (next ? '<a href="#story-' + next.id + '"><small>Next story <i class="fa-solid fa-arrow-right"></i></small><span>' + esc(next.title) + '</span></a>' : '<a class="hidden" aria-hidden="true"></a>');
+        document.title = s.title + ' | Project Equiflow';
+        if (!reader.classList.contains('open')) lastFocus = document.activeElement;
+        reader.classList.add('open'); reader.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('reader-open');
+        reader.scrollTop = 0; reader.focus();
+      }
+      function closeStory(fromHash) {
+        if (!reader.classList.contains('open') && !currentId) return;
+        reader.classList.remove('open'); reader.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('reader-open');
+        document.title = 'Student Voices | Project Equiflow';
+        currentId = null;
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      function route() {
+        var m = location.hash.match(/^#story-(\d+)$/);
+        if (m) openStory(parseInt(m[1], 10)); else closeStory();
+      }
+      window.addEventListener('hashchange', route);
+      $('r-close').addEventListener('click', function () {
+        if (location.hash) { history.pushState('', document.title, location.pathname + location.search + '#stories'); }
+        closeStory();
+        var s = document.getElementById('stories'); if (s) s.scrollIntoView();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && reader.classList.contains('open')) $('r-close').click(); });
+      route();
+
+      // REVEAL
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      function sweep() {
+        document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+        });
+      }
+      window.addEventListener('scroll', sweep, { passive: true }); sweep();
+    })();
+  </script>
+  <script src="shared.js"></script>
+  <script src="mobile-nav.js"></script>
+</body>
+</html>
