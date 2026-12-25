@@ -124,6 +124,9 @@
       }
       .collage-center { grid-column: 1 / 3; grid-row: auto; padding: 24px 0; }
       .collage-photo.tall { aspect-ratio: 1; grid-row: span 1; }
+      .collage-layout { gap: 12px; }
+      .collage-layout > .collage-photo { grid-column: auto !important; grid-row: auto !important; }
+      .collage-layout > .collage-center { grid-column: 1 / -1 !important; grid-row: auto !important; order: -1; }
     }
 
     /* SHARED INNER */
@@ -153,11 +156,11 @@
     .founder-h2 {
       font-family: 'DM Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
       color: var(--white) !important;
       text-transform: none !important;
       line-height: 1.1;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
       letter-spacing: -0.02em;
     }
     .founder-h2 em {
@@ -166,10 +169,10 @@
       color: var(--yellow);
     }
     .founder-text p {
-      font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+      font-size: clamp(1.05rem, 1.45vw, 1.3rem);
       color: rgba(255,255,255,0.9) !important;
-      line-height: 1.8;
-      margin-bottom: 24px;
+      line-height: 1.7;
+      margin-bottom: 18px;
     }
     .founder-photo img {
       width: 100%;
@@ -238,6 +241,10 @@
     .footer-social a:hover { color: #fff; }
     .footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.58); line-height: 1.65; }
     @media (max-width: 768px) { .footer-inner { padding: 0 24px; flex-direction: column; } .footer-right { text-align: left; } .footer-social { justify-content: flex-start; } }
+      @media (max-width: 600px) {
+      .hero-content { padding: 110px 24px 60px; max-width: 100%; }
+      .hero-h1 { font-size: clamp(3.2rem, 15vw, 4.6rem); }
+    }
   </style>
 </head>
 <body>
@@ -334,12 +341,11 @@
     <div class="founder-inner reveal">
       <div class="founder-text reveal">
         <h2 class="founder-h2">Our Founder's <em>Origin</em></h2>
-        <p>Growing up, our founder saw firsthand how limited access to books, supplies, and support could quietly push students   especially students and students of color   out of school and away from their futures. She wanted to do something about it.</p>
-        <p>What started as a small local initiative to collect and distribute books and hygiene products became something much bigger. Project Equiflow grew out of that spark   a belief that every student deserves a fair chance, and that young people are the ones best positioned to create that change in their communities.</p>
-        <p>Today, Project Equiflow operates chapters across schools and communities, running supply drives, workshops, and mentorship programs   all led by students, for students.</p>
+        <p>For Esha, this was never just something she read about. During COVID, she joined social action projects bringing relief supplies to rural communities, and she grew close to students who were doing their best with so little. She understood their struggle because she had listened to it up close.</p>
+        <p>Through the 100 Million Campaign, she met advocates and survivors from Africa, India, and Peru who showed her what it takes to fight for an education. Inspired by them, she turned her high school Gold Award project into Project Equiflow, so more students could have a fair chance.</p>
       </div>
       <div class="founder-photo reveal d1">
-        <img src="image/IMG_1295.png" alt="Our founder">
+        <img src="image/founder-esha.jpg" alt="Two Project Equiflow members in matching Equiflow shirts holding a newspaper feature in front of the California State Capitol">
       </div>
     </div>
   </section>
